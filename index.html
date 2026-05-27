@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shams Energia · UFV 75 kW · Apresentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Exo 2',system-ui,sans-serif;background:#0C120E;color:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#0C120E;
+  --bg2:#0F1610;
+  --card:#141F15;
+  --green:#7ed957;
+  --green2:#5ab83a;
+  --teal:#5de0e6;
+  --teal2:#00C8BE;
+  --amber:#FFB800;
+  --cream:#F0F5F1;
+  --line:rgba(126,217,87,.14);
+  --linew:rgba(255,255,255,.08);
+  --td:rgba(255,255,255,.42);
+  --td2:rgba(255,255,255,.66);
+  --td3:rgba(255,255,255,.82);
+  --mono:'JetBrains Mono',monospace;
+}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ===================== PRESENTATION SHELL ===================== */
+.slides-root{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+.slides-track{position:absolute;inset:0;height:100%;transition:transform .6s cubic-bezier(.65,.05,.36,1)}
+.slide{position:absolute;top:0;height:100%;width:100vw;display:flex;align-items:center;justify-content:center;padding:80px 80px 110px;overflow-y:auto;overflow-x:hidden}
+.slide-inner{width:100%;max-width:1100px;animation:fade-in .6s ease-out}
+@keyframes fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.slide-light{background:var(--cream);color:#0C120E}
+
+/* ===================== TOP NAV ===================== */
+.snav{position:fixed;top:0;left:0;right:0;z-index:500;height:60px;display:flex;align-items:center;background:rgba(12,18,14,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:0 32px;gap:24px}
+.snav-spacer{flex:1}
+.snav-dots{display:flex;gap:8px;align-items:center}
+.snav-dot{width:22px;height:4px;border-radius:3px;background:rgba(255,255,255,.10);padding:0;transition:all .22s}
+.snav-dot:hover{background:rgba(126,217,87,.3)}
+.snav-dot.act{background:linear-gradient(90deg,var(--green),var(--teal2));width:32px}
+.snav-counter{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--td2);letter-spacing:.04em;min-width:46px;text-align:right}
+.snav-counter b{color:var(--green)}
+.snav-fs{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--linew);border-radius:6px;color:var(--td2);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:all .2s}
+.snav-fs:hover{border-color:rgba(126,217,87,.35);color:var(--green)}
+
+/* ===================== NAV ARROWS ===================== */
+.snav-arr{position:fixed;top:50%;transform:translateY(-50%);z-index:450;width:46px;height:46px;border-radius:50%;background:rgba(20,31,21,.7);border:1px solid var(--line);backdrop-filter:blur(12px);color:var(--td2);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.snav-arr:hover{background:rgba(126,217,87,.12);border-color:rgba(126,217,87,.4);color:var(--green);transform:translateY(-50%) scale(1.05)}
+.snav-arr:disabled{opacity:0.18;cursor:not-allowed;pointer-events:none}
+.snav-arr.prev{left:18px}.snav-arr.next{right:18px}
+
+/* ===================== SLIDE TYPOGRAPHY ===================== */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--green);margin-bottom:24px}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.eyebrow.t{color:var(--teal)}
+.eyebrow.dk{color:var(--green2)}
+
+.h1{font-size:clamp(40px,5.4vw,72px);font-weight:800;line-height:1.04;letter-spacing:-.025em;color:#fff;margin-bottom:24px}
+.h1 .acc{color:var(--green)}
+.h1 .acc2{color:var(--teal)}
+.h1 .muted{color:rgba(255,255,255,.32);font-weight:300}
+.slide-light .h1{color:#0C120E}
+.slide-light .h1 .acc{color:var(--green2)}
+
+.h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.12;letter-spacing:-.018em;margin-bottom:18px;color:#fff}
+.h2 .acc{color:var(--green)}
+.h2 .acc2{color:var(--teal)}
+.slide-light .h2{color:#0C120E}
+
+.lede{font-size:clamp(15px,1.4vw,17px);color:var(--td2);line-height:1.65;max-width:64ch;margin-bottom:40px;font-weight:400}
+.slide-light .lede{color:rgba(12,18,14,.68)}
+
+/* ===================== BIG STATS ===================== */
+.bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;margin-top:8px}
+.bigstats > div{padding:0 28px;border-right:1px solid var(--line)}
+.bigstats > div:last-child{border-right:none}
+.bigstats > div:first-child{padding-left:0}
+.bigstats > div:last-child{padding-right:0}
+.bigstats .lbl{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--td);margin-bottom:10px}
+.bigstats .val{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-family:var(--mono);color:#fff;letter-spacing:-.01em}
+.bigstats .val.g{color:var(--green)}
+.bigstats .val.t{color:var(--teal)}
+.bigstats .val.a{color:var(--amber)}
+.bigstats .val .u{font-size:14px;font-weight:600;opacity:.5;font-family:'Exo 2',sans-serif;margin-left:4px}
+.bigstats .sub{font-size:11px;color:var(--td2);margin-top:8px}
+
+/* button */
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:13px 24px;border-radius:8px;transition:all .2s}
+.btn-p{background:linear-gradient(135deg,var(--green),var(--teal2));color:#0C120E}
+.btn-p:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-g{background:transparent;color:#fff;border:1px solid var(--linew)}
+.btn-g:hover{border-color:rgba(126,217,87,.4);color:var(--green)}
+
+/* ===================== SLIDE 1 — HERO ===================== */
+.s-hero{display:flex;flex-direction:column;justify-content:center;height:100%}
+.s-hero .etag{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;border:1px solid rgba(126,217,87,.28);border-radius:4px;padding:6px 14px;color:var(--green);margin-bottom:36px;align-self:flex-start}
+.s-hero .h0{font-size:clamp(54px,7vw,96px);font-weight:800;line-height:1.0;letter-spacing:-.035em;margin-bottom:30px}
+.s-hero .h0 .acc{color:var(--green)}
+.s-hero .h0 .ul{text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:8px;text-decoration-thickness:3px}
+.s-hero .h0 .muted{display:block;font-size:36%;color:rgba(255,255,255,.4);font-weight:300;margin-top:18px;letter-spacing:-.015em}
+.s-hero .sub{font-size:17px;color:var(--td2);line-height:1.6;max-width:56ch;margin-bottom:42px}
+.s-hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 18% 50%,rgba(126,217,87,.10) 0%,transparent 55%),
+             radial-gradient(ellipse at 85% 28%,rgba(93,224,230,.07) 0%,transparent 50%);}
+.s-hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(126,217,87,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(126,217,87,.04) 1px,transparent 1px);
+  background-size:56px 56px;}
+.s-hero .slide-inner{position:relative;z-index:1}
+
+/* ===================== SLIDE 2 — RENTABILIDADE (clean) ===================== */
+.kpi-trio{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-top:34px}
+.kpi-trio .k{border:1px solid var(--linew);border-radius:14px;padding:28px 30px;background:rgba(20,31,21,.4);transition:all .3s}
+.kpi-trio .k.hl{background:linear-gradient(135deg,rgba(126,217,87,.10),rgba(93,224,230,.06));border-color:rgba(126,217,87,.28)}
+.kpi-trio .k .l{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--td);margin-bottom:14px}
+.kpi-trio .k .v{font-size:clamp(28px,3.5vw,44px);font-weight:800;line-height:1;font-family:var(--mono);transition:all .3s}
+.kpi-trio .k.hl .v{color:var(--green)}
+.kpi-trio .k:not(.hl) .v{color:#fff}
+.kpi-trio .k .v .pre{font-size:18px;font-weight:600;opacity:.55;font-family:'Exo 2',sans-serif}
+.kpi-trio .k .s{font-size:12px;color:var(--td2);margin-top:10px;line-height:1.4}
+.context-line{margin-top:26px;font-size:13px;color:var(--td);font-family:var(--mono);letter-spacing:.02em}
+.context-line strong{color:#fff;font-weight:700}
+
+/* ===================== SLIDE 3 — COPEL (clean) ===================== */
+.copel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.copel-card{padding:24px 22px;border-radius:14px;border:1px solid var(--linew);background:rgba(20,31,21,.45);text-align:left;transition:all .2s;cursor:pointer}
+.copel-card:hover{transform:translateY(-2px)}
+.copel-card .cl{font-family:var(--mono);font-size:18px;font-weight:800;color:var(--td2);margin-bottom:4px;transition:color .25s}
+.copel-card .cs{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--td);margin-bottom:18px}
+.copel-card .cv{font-family:var(--mono);font-size:22px;font-weight:700;color:#fff;margin-bottom:4px}
+.copel-card .cv .un{font-size:11px;font-weight:500;opacity:.6;font-family:'Exo 2',sans-serif}
+.copel-card .cd{font-size:10px;color:var(--td2);font-family:var(--mono);letter-spacing:.02em}
+.copel-card.on-0{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+.copel-card.on-0 .cl{color:#fff}
+.copel-card.on-1{background:rgba(126,217,87,.10);border-color:rgba(126,217,87,.32)}
+.copel-card.on-1 .cl{color:var(--green)}
+.copel-card.on-2{background:rgba(93,224,230,.10);border-color:rgba(93,224,230,.32)}
+.copel-card.on-2 .cl{color:var(--teal)}
+.copel-card.on-3{background:rgba(255,184,0,.10);border-color:rgba(255,184,0,.32)}
+.copel-card.on-3 .cl{color:var(--amber)}
+.chart-host{margin-top:30px;border:1px solid var(--linew);border-radius:14px;padding:22px 24px;background:rgba(20,31,21,.35)}
+.chart-host .ct{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--td);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.chart-leg{display:flex;gap:14px;flex-wrap:wrap}
+.chart-leg .li{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600}
+.chart-leg .sw{width:18px;height:3px;border-radius:2px}
+
+/* ===================== SLIDE 4 — CONSUMIDOR ===================== */
+.cons-clean{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:18px}
+.cons-mega{text-align:center;padding:48px 30px;background:linear-gradient(135deg,rgba(126,217,87,.10),rgba(93,224,230,.06));border:1px solid rgba(126,217,87,.22);border-radius:18px}
+.cons-mega .l{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(12,18,14,.6);margin-bottom:8px}
+.cons-mega .n{font-size:96px;font-weight:900;color:var(--green2);line-height:1;letter-spacing:-.04em}
+.cons-mega .n .pct{font-size:48px;vertical-align:super;margin-left:4px}
+.cons-mega .sub{font-size:14px;color:rgba(12,18,14,.68);margin-top:10px;line-height:1.5}
+.cons-mega .micro{margin-top:18px;font-size:11px;color:rgba(12,18,14,.45);line-height:1.5}
+.cons-list{display:grid;gap:18px}
+.cons-list .item{display:flex;gap:14px;align-items:flex-start}
+.cons-list .ic{width:36px;height:36px;border-radius:9px;background:rgba(12,18,14,.06);border:1px solid rgba(12,18,14,.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green2)}
+.cons-list .tl{font-size:14px;font-weight:700;color:#0C120E;margin-bottom:3px}
+.cons-list .ds{font-size:12px;color:rgba(12,18,14,.65);line-height:1.5}
+
+/* ===================== SLIDE 5 — SPE (clean) ===================== */
+.spe-flow{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:30px}
+.spe-investors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px}
+.spe-inv{padding:18px 14px;border-radius:11px;border:1px solid var(--linew);background:rgba(20,31,21,.45);text-align:center}
+.spe-inv.own{background:rgba(93,224,230,.07);border-color:rgba(93,224,230,.22)}
+.spe-inv .av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.spe-inv.own .av{background:rgba(93,224,230,.14);color:var(--teal)}
+.spe-inv .nm{font-size:11px;font-weight:700;margin-bottom:3px}
+.spe-inv.own .nm{color:var(--teal)}
+.spe-inv .sh{font-size:10px;color:var(--td);font-family:var(--mono)}
+.spe-inv .am{font-size:11px;color:var(--td2);font-family:var(--mono);margin-top:3px}
+.spe-shams{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:rgba(126,217,87,.07);border:1px solid rgba(126,217,87,.22)}
+.spe-shams .nm{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.06em}
+.spe-shams .rl{font-size:11px;color:var(--td2);margin-top:3px}
+.spe-roles{display:grid;gap:10px;margin-top:18px}
+.spe-roles .role{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--td2);line-height:1.4}
+.spe-roles .ck{width:18px;height:18px;border-radius:50%;background:rgba(126,217,87,.15);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.spe-asset{margin-top:24px;padding:22px 24px;background:linear-gradient(135deg,rgba(23,59,47,.6),rgba(12,18,14,.4));border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:18px}
+.spe-asset .al{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--td)}
+.spe-asset .av{font-size:20px;font-weight:800;color:#fff;margin-top:4px}
+.spe-asset .meta{font-family:var(--mono);font-size:11px;color:var(--td2);margin-top:6px}
+
+/* ===================== SLIDE 6 — MAPA (mantém interativo, mais clean) ===================== */
+.map-wrap{display:grid;grid-template-columns:1fr 220px;gap:36px;align-items:start;margin-top:18px}
+.map-svg{width:100%;display:block}
+.city-dot{transition:all .2s;cursor:pointer}
+.city-list{display:grid;gap:3px;max-height:480px;overflow-y:auto;scrollbar-width:thin}
+.city-list .pr-city{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.city-list .pr-city:hover{background:rgba(126,217,87,.05);border-color:var(--line)}
+.city-list .pr-city.act{background:rgba(126,217,87,.10);border-color:rgba(126,217,87,.25)}
+.city-list .rk{width:18px;font-size:9px;font-family:var(--mono);color:var(--td);text-align:right;flex-shrink:0}
+.city-list .nm{font-size:11px;font-weight:600;flex:1}
+.city-list .pr-city.act .nm{color:var(--green)}
+.city-list .vl{font-size:10px;font-family:var(--mono);color:var(--td)}
+.city-list .pr-city.act .vl{color:var(--green)}
+.map-legend{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:10px;font-weight:600;color:var(--td);font-family:var(--mono)}
+.map-lbar{flex:1;height:4px;border-radius:3px;background:linear-gradient(90deg,#1a3a2a,#2d7a3e,#7ed957,#5de0e6)}
+
+/* ===================== SLIDE 7 — PROCESSO (clean) ===================== */
+.proc-clean{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:34px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.proc-step{padding:24px 20px;border-right:1px solid var(--line);background:transparent;transition:background .25s}
+.proc-step:last-child{border-right:none}
+.proc-step .pn{font-family:var(--mono);font-size:10px;color:var(--td);margin-bottom:18px;letter-spacing:.08em}
+.proc-step .pico{color:var(--td);margin-bottom:12px;display:block}
+.proc-step .pt{font-size:13px;font-weight:700;color:var(--td3);margin-bottom:6px;line-height:1.25}
+.proc-step .pd{font-size:11px;color:var(--td2);line-height:1.45;margin-bottom:12px}
+.proc-step .pdur{font-size:10px;font-weight:700;color:var(--green);font-family:var(--mono);letter-spacing:.04em}
+.proc-final{margin-top:22px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;background:rgba(126,217,87,.05);display:flex;align-items:center;gap:20px}
+.proc-final .pfl{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.proc-final .pft{font-size:14px;color:var(--td2);flex:1;line-height:1.5}
+.proc-final .pft b{color:#fff;font-weight:700}
+.proc-final .pfv{font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+
+/* ===================== SLIDE 8 — CTA ===================== */
+.cta-clean{text-align:center;max-width:780px;margin:0 auto}
+.cta-clean .eyebrow{justify-content:center}
+.cta-clean .h1{margin-bottom:30px}
+.cta-clean .meta{font-size:14px;color:var(--td2);line-height:1.7;margin-bottom:36px;max-width:60ch;margin-left:auto;margin-right:auto;font-family:var(--mono);letter-spacing:.02em}
+.cta-clean .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ===================== LIVE BAR (footer) ===================== */
+.lbar{position:fixed;bottom:0;left:0;right:0;z-index:500;background:rgba(9,14,9,.96);backdrop-filter:blur(24px);border-top:1px solid var(--line);padding:11px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lbar .llbl{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;display:inline-block}
+.lbar .sep{width:1px;height:22px;background:var(--linew)}
+.lbar .cg{display:flex;align-items:center;gap:8px}
+.lbar .lg{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--td);white-space:nowrap}
+.lbar select{background:rgba(255,255,255,.05);border:1px solid var(--linew);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;appearance:none;font-family:inherit}
+.lbar .pr{display:flex;gap:3px}
+.lbar .pb{padding:5px 9px;font-size:10px;font-weight:700;border-radius:5px;border:1px solid var(--linew);color:var(--td2);background:transparent;font-family:var(--mono);transition:all .15s}
+.lbar .pb.on{background:rgba(126,217,87,.14);border-color:rgba(126,217,87,.35);color:var(--green)}
+.lbar .gr{display:flex;gap:3px}
+.lbar .gb{padding:5px 9px;font-size:10px;font-weight:700;border-radius:5px;border:1px solid var(--linew);color:var(--td2);background:transparent;transition:all .15s}
+.lbar .gb.on-0{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.lbar .gb.on-1{background:rgba(126,217,87,.12);border-color:rgba(126,217,87,.32);color:var(--green)}
+.lbar .gb.on-2{background:rgba(93,224,230,.12);border-color:rgba(93,224,230,.32);color:var(--teal)}
+.lbar .gb.on-3{background:rgba(255,184,0,.12);border-color:rgba(255,184,0,.32);color:var(--amber)}
+.lbar .otb{display:flex;align-items:center;gap:7px;padding:5px 11px;font-size:10px;font-weight:700;border:1px solid var(--linew);color:var(--td2);background:transparent;border-radius:5px;transition:all .15s}
+.lbar .otb.on{background:rgba(93,224,230,.10);border-color:rgba(93,224,230,.32);color:var(--teal)}
+.lbar .otb .od{width:7px;height:7px;border-radius:50%;background:var(--linew)}
+.lbar .otb.on .od{background:var(--teal)}
+.lbar .lkpis{margin-left:auto;display:flex;gap:22px}
+.lbar .lk{text-align:right}
+.lbar .lk .lv{font-size:14px;font-weight:700;color:var(--green);font-family:var(--mono);transition:all .3s}
+.lbar .lk .lv.t{color:var(--teal)}
+.lbar .lk .lv.a{color:rgba(255,255,255,.78)}
+.lbar .lk .ll{font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--td);text-transform:uppercase}
+
+/* ===================== KB hint ===================== */
+.kb-hint{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:400;padding:6px 14px;background:rgba(20,31,21,.7);border:1px solid var(--linew);border-radius:20px;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--td);backdrop-filter:blur(10px);pointer-events:none;animation:hint-fade 5s ease-out forwards;opacity:0}
+.kb-hint kbd{display:inline-block;padding:2px 6px;background:rgba(255,255,255,.08);border:1px solid var(--linew);border-radius:3px;color:var(--td2);font-family:var(--mono);font-size:9px;font-weight:700;margin:0 2px}
+@keyframes hint-fade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:900px){
+  .slide{padding:78px 22px 110px}
+  .snav-arr{display:none}
+  .snav{padding:0 14px;gap:12px}
+  .snav-fs{display:none}
+  .kpi-trio{grid-template-columns:1fr;gap:12px}
+  .bigstats{grid-template-columns:1fr;gap:0;padding:18px 0}
+  .bigstats > div{padding:18px 0;border-right:none;border-bottom:1px solid var(--line)}
+  .bigstats > div:last-child{border-bottom:none}
+  .copel-grid{grid-template-columns:repeat(2,1fr)}
+  .cons-clean{grid-template-columns:1fr;gap:30px}
+  .cons-mega .n{font-size:72px}
+  .spe-flow{grid-template-columns:1fr;gap:30px}
+  .map-wrap{grid-template-columns:1fr}
+  .proc-clean{grid-template-columns:repeat(2,1fr)}
+  .proc-step{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .lbar{padding:8px 10px;gap:8px;font-size:10px}
+  .lbar .lkpis{display:none}
+  .lbar .sep{display:none}
+  .kb-hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef} = React;
+
+/* ===================== DATA ===================== */
+const PR_CIDADES = [
+  {nome:'Umuarama',     regiao:'Noroeste',      coord:[-23.77,-53.32],irr:5.22,rank:1},
+  {nome:'Cianorte',     regiao:'Noroeste',      coord:[-23.66,-52.61],irr:5.18,rank:2},
+  {nome:'Paranavaí',    regiao:'Noroeste',      coord:[-23.07,-52.46],irr:5.16,rank:3},
+  {nome:'Maringá',      regiao:'Norte Central', coord:[-23.43,-51.94],irr:5.10,rank:4},
+  {nome:'Campo Mourão', regiao:'Centro-Ocid.',  coord:[-24.04,-52.38],irr:5.03,rank:5},
+  {nome:'Londrina',     regiao:'Norte Central', coord:[-23.31,-51.16],irr:5.00,rank:6},
+  {nome:'Toledo',       regiao:'Oeste',         coord:[-24.71,-53.74],irr:4.96,rank:7},
+  {nome:'Apucarana',    regiao:'Norte Central', coord:[-23.55,-51.46],irr:4.94,rank:8},
+  {nome:'Cascavel',     regiao:'Oeste',         coord:[-24.95,-53.46],irr:4.92,rank:9},
+  {nome:'Foz do Iguaçu',regiao:'Oeste',         coord:[-25.54,-54.59],irr:4.78,rank:10},
+  {nome:'Guarapuava',   regiao:'Centro-Sul',    coord:[-25.39,-51.46],irr:4.62,rank:11},
+  {nome:'Ponta Grossa', regiao:'Centro-Or.',    coord:[-25.09,-50.16],irr:4.45,rank:12},
+  {nome:'Curitiba',     regiao:'Metropolit.',   coord:[-25.43,-49.27],irr:4.08,rank:13},
+];
+const PRECOS = [0.60,0.65,0.70,0.75,0.80];
+const COPEL_SCENARIOS = [
+  {label:'Fixo',       sub:'0% a.a.',    value:0.00, color:'rgba(255,255,255,.55)'},
+  {label:'COPEL +6%',  sub:'histórico',  value:0.06, color:'#7ed957'},
+  {label:'COPEL +10%', sub:'otimista',   value:0.10, color:'#5de0e6'},
+  {label:'COPEL +20%', sub:'agressivo',  value:0.20, color:'#FFB800'},
+];
+const PASSOS = [
+  {num:'01',titulo:'Demanda Qualificada',desc:'Identificação do consumidor.',dur:'15–30 d',ico:'target'},
+  {num:'02',titulo:'Reserva de Cotas',desc:'Oferta aos investidores.',dur:'7–15 d',ico:'people'},
+  {num:'03',titulo:'Contratos',desc:'Assinatura dos contratos.',dur:'15 d',ico:'sig'},
+  {num:'04',titulo:'Constituição SPE',desc:'4 cotistas + Shams.',dur:'20–30 d',ico:'building'},
+  {num:'05',titulo:'Integralização',desc:'Aporte rende 96% CDI na obra.',dur:'90 d',ico:'wallet'},
+  {num:'06',titulo:'Implantação',desc:'Engenharia, montagem, conexão.',dur:'60–90 d',ico:'panel'},
+];
+
+/* ===================== FINANCIAL MODEL ===================== */
+const GEN_REF=13500, IRR_REF=5.10, OM=2000, DEPREC=24000, TMA=0.13;
+function calcFin(city,price,growth,isOwner){
+  const gMes=GEN_REF*city.irr/IRR_REF, gAno=gMes*12, rec=gAno*price;
+  const lair=Math.max(0,rec-OM-DEPREC), csll=lair*0.09, irpj=lair*0.15;
+  const pisCofins=Math.max(0,rec-DEPREC)*0.0925, trib=csll+irpj+pisCofins;
+  const fclUsina=rec-OM-trib;
+  const fclCotaAno1=fclUsina*0.25, fclCotaMes1=fclCotaAno1/12;
+  const arr=isOwner?500:0;
+  const fclMes1=fclCotaMes1+arr, fclAno1=fclMes1*12;
+  const inv=60000;
+  let payback=Infinity, cumul=0;
+  for(let t=1;t<=50;t++){cumul+=fclAno1*Math.pow(1+growth,t-1);if(cumul>=inv){payback=t;break;}}
+  let vpl=-inv;
+  for(let t=1;t<=20;t++) vpl+=fclAno1*Math.pow(1+growth,t-1)/Math.pow(1+TMA,t);
+  let tir=0.30;
+  for(let i=0;i<200;i++){
+    let npv=-inv,dnpv=0;
+    for(let t=1;t<=20;t++){const cf=fclAno1*Math.pow(1+growth,t-1);npv+=cf/Math.pow(1+tir,t);dnpv-=t*cf/Math.pow(1+tir,t+1);}
+    if(Math.abs(dnpv)<1e-10)break;
+    const s=npv/dnpv;tir-=s;tir=Math.max(0.001,Math.min(10,tir));if(Math.abs(s)<1e-8)break;
+  }
+  return {gMes,gAno,rec,fclUsina,fclCotaMes1,fclMes1,fclAno1,inv,payback,rentMes:fclMes1/inv,rentAno:fclAno1/inv,vpl,tir,growth};
+}
+
+/* ===================== FORMATTERS ===================== */
+const fmt={
+  brl:(n,d=2)=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),
+  brlk:(n)=>Math.abs(n)>=1e3?'R$ '+(n/1e3).toFixed(0)+'k':'R$ '+n.toFixed(0),
+  num:(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),
+  pct:(n,d=1)=>(n*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%',
+};
+
+/* ===================== ICONS ===================== */
+const S={fill:'none',stroke:'currentColor',strokeWidth:1.6,strokeLinecap:'round',strokeLinejoin:'round'};
+const Icon={
+  Sun:p=><svg viewBox="0 0 24 24" {...S} {...p}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>,
+  Arrow:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M5 12h14M13 6l6 6-6 6"/></svg>,
+  Check:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M5 12l5 5 9-11"/></svg>,
+  Bolt:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>,
+  Home:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M3 11l9-8 9 8M5 9v11h14V9"/></svg>,
+  Target:p=><svg viewBox="0 0 24 24" {...S} {...p}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>,
+  People:p=><svg viewBox="0 0 24 24" {...S} {...p}><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M21 18.5c0-2.4-1.8-4.5-4-4.5"/></svg>,
+  Sig:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M4 19h16"/><path d="M4 15c2-2 3-4 5-4s2 3 4 3 3-4 5-4 1 3 2 3"/></svg>,
+  Building:p=><svg viewBox="0 0 24 24" {...S} {...p}><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg>,
+  Wallet:p=><svg viewBox="0 0 24 24" {...S} {...p}><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M17 14h.01"/></svg>,
+  Panel:p=><svg viewBox="0 0 24 24" {...S} {...p}><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M3 9h18M3 13h18M9 4v13M15 4v13"/></svg>,
+  Leaf:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M20 4c-9 0-15 6-15 14M5 18c1-7 6-12 13-13"/></svg>,
+  Trending:p=><svg viewBox="0 0 24 24" {...S} {...p}><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>,
+};
+
+/* ===================== SHAMS LOGO ===================== */
+function ShamsLogo({height=32}){
+  return(
+    <svg viewBox="0 0 248 66" height={height} xmlns="http://www.w3.org/2000/svg" style={{display:'block'}}>
+      <defs>
+        <linearGradient id="slg1" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#7ed957"/><stop offset="40%" stopColor="#00C8BE"/>
+          <stop offset="75%" stopColor="#5de0e6"/><stop offset="100%" stopColor="#004aad"/>
+        </linearGradient>
+        <radialGradient id="sglow" cx="40%" cy="60%" r="55%">
+          <stop offset="0%" stopColor="#7ed957" stopOpacity="0.4"/>
+          <stop offset="100%" stopColor="#7ed957" stopOpacity="0"/>
+        </radialGradient>
+        <clipPath id="dcp"><polygon points="33,3 61,31 33,63 5,31"/></clipPath>
+      </defs>
+      <ellipse cx="33" cy="33" rx="30" ry="30" fill="url(#sglow)"/>
+      <polygon points="33,3 61,31 33,63 5,31" fill="url(#slg1)"/>
+      <g clipPath="url(#dcp)" opacity=".25">
+        {[32,38,44,50,56,62].map(y=>
+          [8,14,20,26,32,38,44,50,56,62].map(x=>
+            <circle key={x+'-'+y} cx={x} cy={y} r="1.2" fill="rgba(0,0,0,0.4)"/>
+          )
+        )}
+      </g>
+      <text x="78" y="38" fontFamily="'Exo 2'" fontWeight="800" fontSize="30" fill="white" letterSpacing="2">SHAMS</text>
+      <text x="78" y="54" fontFamily="'Exo 2'" fontWeight="300" fontSize="11" fill="rgba(255,255,255,0.55)">Soluções em energia.</text>
+    </svg>
+  );
+}
+
+/* ===================== SIMPLE LINE CHART ===================== */
+function FclChart({fclAno1,activeGrowth}){
+  const W=900,H=240,PL=70,PR=30,PT=20,PB=36;
+  const cW=W-PL-PR, cH=H-PT-PB, ANOS=20;
+  const growths=[0,0.06,0.10,0.20];
+  const colors=['rgba(255,255,255,.32)','#7ed957','#5de0e6','#FFB800'];
+  const maxVal=fclAno1*Math.pow(1.20,19)/12;
+  const px=(t)=>PL+(t/ANOS)*cW;
+  const py=(v)=>PT+cH-(Math.min(v,maxVal)/maxVal)*cH;
+  const fmt2=(v)=>v>=1000?'R$'+(v/1000).toFixed(0)+'k':'R$'+v.toFixed(0);
+  return(
+    <svg viewBox={`0 0 ${W} ${H}`} style={{width:'100%',display:'block'}}>
+      {[0.25,0.5,0.75,1].map(p=>(
+        <g key={p}>
+          <line x1={PL} x2={W-PR} y1={PT+cH*(1-p)} y2={PT+cH*(1-p)} stroke="rgba(126,217,87,.07)" strokeDasharray="3 4"/>
+          <text x={PL-8} y={PT+cH*(1-p)+4} fontSize="9" fontFamily="JetBrains Mono" fill="rgba(255,255,255,.28)" textAnchor="end">
+            {fmt2(maxVal*p)}
+          </text>
+        </g>
+      ))}
+      {[0,5,10,15,20].map(t=>(
+        <text key={t} x={px(t)} y={H-10} fontSize="9" fontFamily="JetBrains Mono" fill="rgba(255,255,255,.32)" textAnchor="middle">
+          {t===0?'Ano 1':'Ano '+t}
+        </text>
+      ))}
+      {growths.map((g,gi)=>{
+        const pts=Array.from({length:ANOS+1},(_,i)=>{
+          const v=i===0?fclAno1/12:fclAno1*Math.pow(1+g,i)/12;
+          return`${px(i)},${py(v)}`;
+        });
+        const isActive=g===activeGrowth;
+        return(
+          <g key={gi}>
+            <polyline points={pts.join(' ')} fill="none" stroke={colors[gi]} strokeWidth={isActive?2.6:1} opacity={isActive?1:0.32} strokeLinejoin="round"/>
+            {isActive&&(
+              <circle cx={px(ANOS)} cy={py(fclAno1*Math.pow(1+g,ANOS)/12)} r="5" fill={colors[gi]} stroke="#0C120E" strokeWidth="2.5"/>
+            )}
+            {isActive&&(
+              <text x={px(ANOS)+10} y={py(fclAno1*Math.pow(1+g,ANOS)/12)+5} fontSize="11" fontFamily="JetBrains Mono" fill={colors[gi]} fontWeight="700">
+                {fmt2(fclAno1*Math.pow(1+g,ANOS)/12)}/mês
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/* ===================== SLIDES ===================== */
+
+// Slide 1: HERO — Capa
+function SlideHero({city,fin,price}){
+  return(
+    <section className="slide s-hero">
+      <div className="s-hero-bg"/>
+      <div className="s-hero-grid"/>
+      <div className="slide-inner">
+        <div className="etag"><Icon.Sun width="11" height="11"/>Shams Energia · UFV 75 kW</div>
+        <h1 className="h0">
+          Invista no <span className="acc">sol</span>.<br/>
+          Receba todo <span className="ul">mês</span>.
+          <span className="muted">Energia solar para quem entende de retorno.</span>
+        </h1>
+        <p className="sub">Usina Fotovoltaica de 75 kW no Paraná, estruturada via SPE gerida pela Shams. Quatro cotas de R$ 60.000 — fluxo de caixa mensal a partir do 4º mês.</p>
+        <div className="bigstats" style={{borderColor:'rgba(126,217,87,.18)'}}>
+          <div>
+            <div className="lbl">Investimento / cota</div>
+            <div className="val">R$ 60<span className="u">mil</span></div>
+            <div className="sub">4 cotas · 25% cada</div>
+          </div>
+          <div>
+            <div className="lbl">FCL mensal · {city.nome}</div>
+            <div className="val g">{fmt.brl(fin.fclMes1,0)}</div>
+            <div className="sub">a partir do 4º mês</div>
+          </div>
+          <div>
+            <div className="lbl">TIR · 20 anos</div>
+            <div className="val t">{fmt.pct(fin.tir,1)}<span className="u"> a.a.</span></div>
+            <div className="sub">payback {fin.payback.toFixed(1).replace('.',',')} anos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 2: RENTABILIDADE — clean (3 KPIs)
+function SlideRent({city,fin,growthIdx,price}){
+  const sc=COPEL_SCENARIOS[growthIdx];
+  return(
+    <section className="slide">
+      <div className="slide-inner">
+        <div className="eyebrow"><span className="dot"/>Rentabilidade</div>
+        <h2 className="h1">Cada cota de <span className="acc">R$ 60 mil</span>,<br/>retorno calculado <span className="muted">ao vivo</span>.</h2>
+        <p className="lede">Configure cidade, preço do kWh e cenário de reajuste COPEL na barra inferior. Todos os indicadores recalculam instantaneamente.</p>
+        <div className="kpi-trio">
+          <div className="k hl">
+            <div className="l">FCL mensal / cota — ano 1</div>
+            <div className="v"><span className="pre">R$ </span>{fmt.num(fin.fclMes1,2)}</div>
+            <div className="s">{city.nome} · {fmt.pct(fin.rentMes,2)} a.m. sobre o capital</div>
+          </div>
+          <div className="k">
+            <div className="l">TIR · {sc.label}</div>
+            <div className="v" style={{color:sc.color}}>{fmt.pct(fin.tir,1)}<span className="pre"> a.a.</span></div>
+            <div className="s">payback {fin.payback.toFixed(2).replace('.',',')} anos</div>
+          </div>
+          <div className="k">
+            <div className="l">VPL / cota · TMA 13%</div>
+            <div className="v" style={{color:'var(--amber)'}}>{fmt.brlk(fin.vpl)}</div>
+            <div className="s">projeção 20 anos</div>
+          </div>
+        </div>
+        <div className="context-line">
+          R$ <strong>{price.toFixed(2).replace('.',',')}</strong>/kWh · geração <strong>{fmt.num(Math.round(fin.gMes))}</strong> kWh/mês · receita anual <strong>{fmt.brlk(fin.rec)}</strong> · carência 90 dias rendendo 96% CDI
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 3: COPEL — clean (4 cards + chart)
+function SlideCopel({city,price,isOwner,growthIdx,setGrowthIdx}){
+  const fins=COPEL_SCENARIOS.map(sc=>calcFin(city,price,sc.value,isOwner));
+  return(
+    <section className="slide">
+      <div className="slide-inner">
+        <div className="eyebrow t"><span className="dot"/>Reajuste COPEL</div>
+        <h2 className="h1">Indexado à <span className="acc2">COPEL</span>.<br/>Quanto maior o reajuste, maior o retorno.</h2>
+        <p className="lede">O contrato de fornecimento é indexado à tarifa da distribuidora — o investidor se beneficia automaticamente. Toque em um cenário para comparar.</p>
+        <div className="copel-grid">
+          {COPEL_SCENARIOS.map((sc,i)=>{
+            const fin=fins[i];
+            return(
+              <button key={i} onClick={()=>setGrowthIdx(i)} className={`copel-card${growthIdx===i?' on-'+i:''}`}>
+                <div className="cl">{sc.label}</div>
+                <div className="cs">{sc.sub}</div>
+                <div className="cv">{fmt.brl(fin.fclMes1,0)}<span className="un"> /mês</span></div>
+                <div className="cd">TIR {fmt.pct(fin.tir,1)} · {fin.payback.toFixed(1).replace('.',',')} anos</div>
+              </button>
+            );
+          })}
+        </div>
+        <div className="chart-host">
+          <div className="ct">
+            <span>Evolução do FCL mensal / cota — 20 anos</span>
+            <div className="chart-leg">
+              {COPEL_SCENARIOS.map((sc,i)=>(
+                <div key={i} className="li" style={{color:sc.color,opacity:growthIdx===i?1:0.42}}>
+                  <div className="sw" style={{background:sc.color}}/>{sc.label}
+                </div>
+              ))}
+            </div>
+          </div>
+          <FclChart fclAno1={fins[growthIdx].fclAno1} activeGrowth={COPEL_SCENARIOS[growthIdx].value}/>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 4: CONSUMIDOR (light)
+function SlideConsumidor(){
+  const items=[
+    {icon:'bolt',title:'Energia mais barata, fixada em contrato',desc:'10–15% abaixo da tarifa COPEL, garantido por toda a vida útil.'},
+    {icon:'leaf',title:'Zero custo de instalação',desc:'Toda engenharia e equipamentos por conta da SPE.'},
+    {icon:'check',title:'Shams cuida da comercialização',desc:'Prospecção, contratos, faturamento e pós-venda.'},
+    {icon:'trending',title:'Reajuste protege o investidor',desc:'kWh contratado sobe junto com a tarifa COPEL.'},
+  ];
+  return(
+    <section className="slide slide-light">
+      <div className="slide-inner">
+        <div className="eyebrow dk"><span className="dot"/>Para o consumidor</div>
+        <h2 className="h1" style={{marginBottom:18}}>O consumidor <span className="acc">economiza</span>.<br/>O cotista <span style={{color:'#173b2f'}}>recebe</span>.</h2>
+        <p className="lede" style={{marginBottom:30}}>O modelo win-win: o consumidor final paga menos pela energia, sem nenhum custo de instalação. O investidor recebe o retorno mensalmente.</p>
+        <div className="cons-clean">
+          <div className="cons-mega">
+            <div className="l">Desconto garantido</div>
+            <div className="n">10–15<span className="pct">%</span></div>
+            <div className="sub">na tarifa de energia elétrica do consumidor final</div>
+            <div className="micro">vs. tarifa COPEL · contrato de longo prazo · zero custo de instalação</div>
+          </div>
+          <div className="cons-list">
+            {items.map((item,i)=>{
+              const IC={bolt:Icon.Bolt,leaf:Icon.Leaf,check:Icon.Check,trending:Icon.Trending}[item.icon];
+              return(
+                <div className="item" key={i}>
+                  <div className="ic"><IC width="16" height="16"/></div>
+                  <div>
+                    <div className="tl">{item.title}</div>
+                    <div className="ds">{item.desc}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 5: ESTRUTURA SPE — clean
+function SlideSPE({isOwner,fin}){
+  return(
+    <section className="slide">
+      <div className="slide-inner">
+        <div className="eyebrow"><span className="dot"/>Estrutura jurídica</div>
+        <h2 className="h1">Uma <span className="acc">SPE</span> dedicada<br/>por rodada.</h2>
+        <p className="lede">CNPJ próprio. Quatro cotistas investidores (25% cada) + Shams Energia como parceira operacional e gestora integral.</p>
+        <div className="spe-flow">
+          <div>
+            <div className="spe-investors">
+              {['A','B','C','D'].map((l,i)=>(
+                <div key={l} className={`spe-inv${isOwner&&i===0?' own':''}`}>
+                  <div className="av">{l}</div>
+                  <div className="nm">Cotista {l}{isOwner&&i===0?' ★':''}</div>
+                  <div className="sh">25%</div>
+                  <div className="am">R$ 60.000</div>
+                </div>
+              ))}
+            </div>
+            <div className="spe-shams">
+              <ShamsLogo height={28}/>
+              <div style={{flex:1}}>
+                <div className="nm">SHAMS</div>
+                <div className="rl">Gestora operacional</div>
+              </div>
+            </div>
+            <div className="spe-asset">
+              <Icon.Panel width="32" height="32" style={{color:'var(--green)'}}/>
+              <div style={{flex:1}}>
+                <div className="al">Ativo único da SPE</div>
+                <div className="av">UFV 75 kW</div>
+                <div className="meta">R$ 240k · Lucro Real · 20 anos vida útil</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div className="eyebrow" style={{color:'var(--green)',marginBottom:14}}><span className="dot"/>Shams responsabiliza-se por</div>
+            <div className="spe-roles">
+              {['Engenharia, EPC e comissionamento','Operação & Manutenção (O&M)','Contabilidade e tributário (Lucro Real)','Comercialização da energia gerada','Relacionamento com o consumidor','Reporte mensal aos cotistas'].map(r=>(
+                <div key={r} className="role">
+                  <span className="ck"><Icon.Check width="12" height="12"/></span>{r}
+                </div>
+              ))}
+            </div>
+            <div style={{marginTop:26,padding:'16px 18px',background:'rgba(126,217,87,.05)',border:'1px solid var(--line)',borderRadius:12}}>
+              <div style={{fontSize:9,fontWeight:700,letterSpacing:'.16em',textTransform:'uppercase',color:'var(--td)',marginBottom:6}}>FCL líquido da SPE — ano 1</div>
+              <div style={{fontFamily:'var(--mono)',fontSize:20,fontWeight:800,color:'var(--green)'}}>{fmt.brl(fin.fclUsina,0)} / ano</div>
+              <div style={{fontSize:11,color:'var(--td2)',marginTop:4}}>distribuído mensalmente entre os 4 cotistas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 6: MAPA — interativo, mais clean
+function SlideMapa({cityKey,setCityKey}){
+  const[hover,setHover]=useState(null);
+  const LAT_MAX=-22.4,LAT_MIN=-26.9,LNG_MIN=-54.8,LNG_MAX=-48.0,W=720,H=460;
+  const proj=([lat,lng])=>[((lng-LNG_MIN)/(LNG_MAX-LNG_MIN))*W,((LAT_MAX-lat)/(LAT_MAX-LAT_MIN))*H];
+  const heatColor=irr=>{
+    const t=Math.max(0,Math.min(1,(irr-4.0)/1.3));
+    if(t<0.4){const k=t/0.4;return`rgba(${Math.round(30+(45-30)*k)},${Math.round(74+(120-74)*k)},${Math.round(47+(47-47)*k)},0.9)`}
+    if(t<0.7){const k=(t-0.4)/0.3;return`rgba(${Math.round(45+(90-45)*k)},${Math.round(120+(200-120)*k)},${Math.round(47+(87-47)*k)},0.95)`}
+    const k=(t-0.7)/0.3;return`rgba(${Math.round(90+(126-90)*k)},${Math.round(200+(217-200)*k)},${Math.round(87+(87-87)*k)},1)`;
+  };
+  const pts=[[-22.51,-53.10],[-22.65,-52.40],[-22.85,-51.40],[-22.95,-50.50],[-23.25,-49.95],[-23.40,-49.10],[-23.78,-48.40],[-24.12,-48.00],[-24.65,-48.00],[-25.05,-48.20],[-25.50,-48.45],[-25.90,-48.55],[-26.20,-48.85],[-26.55,-49.10],[-26.75,-49.85],[-26.85,-50.80],[-26.95,-51.65],[-26.80,-52.40],[-26.65,-53.20],[-26.30,-53.85],[-25.85,-54.20],[-25.55,-54.60],[-25.00,-54.55],[-24.65,-54.30],[-24.30,-54.20],[-24.00,-54.20],[-23.65,-54.10],[-23.20,-54.00],[-22.85,-53.85],[-22.62,-53.50],[-22.51,-53.10]];
+  const shapePath=pts.map((p,i)=>{const[x,y]=proj(p);return`${i===0?'M':'L'} ${x.toFixed(1)} ${y.toFixed(1)}`}).join(' ')+' Z';
+  return(
+    <section className="slide">
+      <div className="slide-inner">
+        <div className="eyebrow"><span className="dot"/>Mapa solar do Paraná</div>
+        <h2 className="h1">Noroeste — <span className="acc">maior irradiação</span> do estado.</h2>
+        <p className="lede">Clique em uma cidade para selecioná-la. A rentabilidade recalcula em tempo real conforme a irradiação local.</p>
+        <div className="map-wrap">
+          <div>
+            <svg className="map-svg" viewBox={`0 0 ${W} ${H}`}>
+              <defs>
+                <clipPath id="prClip"><path d={shapePath}/></clipPath>
+                <radialGradient id="hNW"><stop offset="0%" stopColor="#7ed957" stopOpacity="0.6"/><stop offset="100%" stopColor="#7ed957" stopOpacity="0"/></radialGradient>
+                <radialGradient id="hS"><stop offset="0%" stopColor="#173b2f" stopOpacity="0.45"/><stop offset="100%" stopColor="#173b2f" stopOpacity="0"/></radialGradient>
+              </defs>
+              <path d={shapePath} fill="rgba(126,217,87,.04)" stroke="rgba(126,217,87,.25)" strokeWidth="1.2"/>
+              <g clipPath="url(#prClip)" style={{mixBlendMode:'screen'}}>
+                <ellipse cx={proj([-23.5,-53.0])[0]} cy={proj([-23.5,-53.0])[1]} rx="165" ry="110" fill="url(#hNW)"/>
+                <ellipse cx={proj([-25.5,-49.8])[0]} cy={proj([-25.5,-49.8])[1]} rx="95" ry="75" fill="url(#hS)"/>
+              </g>
+              {PR_CIDADES.map((c,i)=>{
+                const[x,y]=proj(c.coord),isAct=c.nome===cityKey,isHov=hover===i,r=isAct?10:isHov?8:5.5;
+                return(
+                  <g key={i} onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)} onClick={()=>setCityKey(c.nome)} style={{cursor:'pointer'}}>
+                    {isAct&&<circle cx={x} cy={y} r={r+9} fill="none" stroke="rgba(126,217,87,.4)" strokeWidth="1.5"/>}
+                    <circle cx={x} cy={y} r={r} fill={heatColor(c.irr)} stroke={isAct?'#fff':'rgba(255,255,255,.35)'} strokeWidth={isAct?2:1} className="city-dot"/>
+                    {(isAct||isHov)&&<text x={x+(r+5)} y={y+4} fontSize="11" fontFamily="'Exo 2'" fontWeight={isAct?700:500} fill="#fff">{c.nome}</text>}
+                  </g>
+                );
+              })}
+            </svg>
+            <div className="map-legend">
+              <span>← Menor</span><div className="map-lbar"/><span>Maior →</span>
+              <span style={{marginLeft:8,color:'rgba(255,255,255,.45)'}}>kWh/m²·dia</span>
+            </div>
+          </div>
+          <div>
+            <div className="eyebrow" style={{marginBottom:10,fontSize:9}}><span className="dot"/>Ranking solar</div>
+            <div className="city-list">
+              {PR_CIDADES.map((c,i)=>(
+                <div key={i} className={`pr-city${c.nome===cityKey?' act':''}`} onClick={()=>setCityKey(c.nome)} onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}>
+                  <div className="rk">{c.rank}</div>
+                  <div className="nm">{c.nome}</div>
+                  <div className="vl">{c.irr.toFixed(2).replace('.',',')}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 7: PROCESSO — clean (6 etapas em linha)
+function SlideProcesso(){
+  const IcoMap={target:Icon.Target,people:Icon.People,sig:Icon.Sig,building:Icon.Building,wallet:Icon.Wallet,panel:Icon.Panel};
+  return(
+    <section className="slide">
+      <div className="slide-inner">
+        <div className="eyebrow"><span className="dot"/>Processo</div>
+        <h2 className="h1">Seis etapas. Da <span className="acc">demanda</span><br/>à geração comercial.</h2>
+        <p className="lede">A Shams cuida de tudo. Você decide se entra, assina e integraliza. O fluxo de caixa começa a partir do 4º mês.</p>
+        <div className="proc-clean">
+          {PASSOS.map((step,i)=>{
+            const IC=IcoMap[step.ico]||Icon.Sun;
+            return(
+              <div key={i} className="proc-step">
+                <div className="pn">{step.num}</div>
+                <IC className="pico" width="22" height="22"/>
+                <div className="pt">{step.titulo}</div>
+                <div className="pd">{step.desc}</div>
+                <div className="pdur">{step.dur}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="proc-final">
+          <div className="pfl">⌛ Prazo total</div>
+          <div className="pft">Da reserva ao início da geração: <b>5 a 7 meses</b>. Durante a obra, capital rende a <b>96% do CDI</b>.</div>
+          <div className="pfv">~150–210 dias</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Slide 8: CTA — Reserve sua cota
+function SlideCTA({fin}){
+  return(
+    <section className="slide">
+      <div className="slide-inner">
+        <div className="cta-clean">
+          <div className="eyebrow"><span className="dot"/>Rodada 2026 / Q2 · 4 cotas disponíveis</div>
+          <h1 className="h1">Reserve sua cota.<br/><span className="acc">{fmt.brl(fin.fclMes1,0)}/mês</span><br/><span className="muted">a partir do 4º mês.</span></h1>
+          <div className="meta">
+            Cota mínima R$ 60.000 · 4 cotistas · 25% cada<br/>
+            TIR ~{fmt.pct(fin.tir,0)} a.a. · Payback ~{fin.payback.toFixed(1).replace('.',',')} anos
+          </div>
+          <div className="actions">
+            <a className="btn btn-p" href="#"><Icon.Sun width="14" height="14"/>Reservar minha cota</a>
+            <a className="btn btn-g" href="#">Falar com a Shams</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ===================== NAV + ARROWS ===================== */
+function SlideNav({current,total,goTo,toggleFullscreen,isFs}){
+  return(
+    <nav className="snav">
+      <ShamsLogo height={28}/>
+      <div className="snav-spacer"/>
+      <div className="snav-dots">
+        {Array.from({length:total}).map((_,i)=>(
+          <button key={i} className={`snav-dot${i===current?' act':''}`} onClick={()=>goTo(i)} aria-label={`Slide ${i+1}`}/>
+        ))}
+      </div>
+      <div className="snav-counter"><b>{String(current+1).padStart(2,'0')}</b><span style={{color:'var(--td)',margin:'0 4px'}}>/</span>{String(total).padStart(2,'0')}</div>
+      <button className="snav-fs" onClick={toggleFullscreen}>
+        {isFs?(
+          <><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Sair</>
+        ):(
+          <><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fullscreen</>
+        )}
+      </button>
+    </nav>
+  );
+}
+
+function SlideArrows({current,total,goTo}){
+  return(
+    <>
+      <button className="snav-arr prev" onClick={()=>goTo(current-1)} disabled={current===0}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button className="snav-arr next" onClick={()=>goTo(current+1)} disabled={current===total-1}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </>
+  );
+}
+
+/* ===================== LIVE BAR ===================== */
+function LiveBar({cityKey,setCityKey,priceIdx,setPriceIdx,growthIdx,setGrowthIdx,isOwner,setIsOwner,fin}){
+  const gColors=['#fff','#7ed957','#5de0e6','#FFB800'];
+  return(
+    <div className="lbar">
+      <div className="llbl"><span className="dot-live"/>Ao vivo</div>
+      <div className="sep"/>
+      <div className="cg">
+        <span className="lg">Cidade</span>
+        <select value={cityKey} onChange={e=>setCityKey(e.target.value)}>
+          {PR_CIDADES.map(c=><option key={c.nome} value={c.nome}>{c.nome}</option>)}
+        </select>
+      </div>
+      <div className="sep"/>
+      <div className="cg">
+        <span className="lg">kWh</span>
+        <div className="pr">
+          {PRECOS.map((p,i)=>(
+            <button key={i} className={`pb${priceIdx===i?' on':''}`} onClick={()=>setPriceIdx(i)}>{p.toFixed(2).replace('.',',')}</button>
+          ))}
+        </div>
+      </div>
+      <div className="sep"/>
+      <div className="cg">
+        <span className="lg">COPEL</span>
+        <div className="gr">
+          {COPEL_SCENARIOS.map((sc,i)=>(
+            <button key={i} className={`gb${growthIdx===i?' on-'+i:''}`} onClick={()=>setGrowthIdx(i)}>{sc.label}</button>
+          ))}
+        </div>
+      </div>
+      <div className="sep"/>
+      <button className={`otb${isOwner?' on':''}`} onClick={()=>setIsOwner(!isOwner)}>
+        <span className="od"/>Proprietário{isOwner?' ✓':''}
+      </button>
+      <div className="lkpis">
+        <div className="lk">
+          <div className="lv">{fmt.brl(fin.fclMes1,2)}</div>
+          <div className="ll">FCL/mês cota</div>
+        </div>
+        <div className="lk">
+          <div className="lv t" style={{color:gColors[growthIdx]}}>{fmt.pct(fin.tir,1)}</div>
+          <div className="ll">TIR a.a.</div>
+        </div>
+        <div className="lk">
+          <div className="lv a">{fin.payback.toFixed(2).replace('.',',')} a.</div>
+          <div className="ll">Payback</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== APP ===================== */
+function App(){
+  const[cityKey,setCityKey]=useState('Maringá');
+  const[priceIdx,setPriceIdx]=useState(2);
+  const[growthIdx,setGrowthIdx]=useState(1);
+  const[isOwner,setIsOwner]=useState(false);
+  const[current,setCurrent]=useState(0);
+  const[isFs,setIsFs]=useState(false);
+  const city=PR_CIDADES.find(c=>c.nome===cityKey)||PR_CIDADES[3];
+  const price=PRECOS[priceIdx];
+  const growth=COPEL_SCENARIOS[growthIdx].value;
+  const fin=calcFin(city,price,growth,isOwner);
+  const props={cityKey,setCityKey,priceIdx,setPriceIdx,growthIdx,setGrowthIdx,isOwner,setIsOwner};
+
+  const slides=[
+    <SlideHero city={city} fin={fin} price={price}/>,
+    <SlideRent city={city} fin={fin} growthIdx={growthIdx} price={price}/>,
+    <SlideCopel city={city} price={price} isOwner={isOwner} growthIdx={growthIdx} setGrowthIdx={setGrowthIdx}/>,
+    <SlideConsumidor/>,
+    <SlideSPE isOwner={isOwner} fin={fin}/>,
+    <SlideMapa cityKey={cityKey} setCityKey={setCityKey}/>,
+    <SlideProcesso/>,
+    <SlideCTA fin={fin}/>,
+  ];
+  const total=slides.length;
+
+  const goTo=(idx)=>{
+    const n=Math.max(0,Math.min(total-1,idx));
+    setCurrent(n);
+    setTimeout(()=>{const el=document.querySelector(`.slide[data-idx="${n}"]`);if(el)el.scrollTop=0;},50);
+  };
+
+  useEffect(()=>{
+    const handler=(e)=>{
+      const tag=(e.target.tagName||'').toLowerCase();
+      if(tag==='input'||tag==='select'||tag==='textarea') return;
+      if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();goTo(current+1);}
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(current-1);}
+      else if(e.key==='Home'){e.preventDefault();goTo(0);}
+      else if(e.key==='End'){e.preventDefault();goTo(total-1);}
+      else if(e.key==='f'||e.key==='F'){e.preventDefault();toggleFullscreen();}
+      else if(/^[1-9]$/.test(e.key)){const n=parseInt(e.key,10)-1;if(n<total) goTo(n);}
+    };
+    window.addEventListener('keydown',handler);
+    return()=>window.removeEventListener('keydown',handler);
+  },[current,total]);
+
+  const toggleFullscreen=()=>{
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+    else document.exitFullscreen?.().catch(()=>{});
+  };
+  useEffect(()=>{
+    const onChange=()=>setIsFs(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange',onChange);
+    return()=>document.removeEventListener('fullscreenchange',onChange);
+  },[]);
+
+  const touchRef=useRef({x:null,y:null,t:0});
+  useEffect(()=>{
+    const onStart=(e)=>{touchRef.current={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};};
+    const onEnd=(e)=>{
+      const s=touchRef.current; if(s.x==null) return;
+      const dx=e.changedTouches[0].clientX-s.x;
+      const dy=e.changedTouches[0].clientY-s.y;
+      const dt=Date.now()-s.t;
+      if(Math.abs(dx)>80 && Math.abs(dx)>Math.abs(dy)*1.6 && dt<700){
+        if(dx<0) goTo(current+1); else goTo(current-1);
+      }
+      touchRef.current={x:null,y:null,t:0};
+    };
+    window.addEventListener('touchstart',onStart,{passive:true});
+    window.addEventListener('touchend',onEnd,{passive:true});
+    return()=>{window.removeEventListener('touchstart',onStart);window.removeEventListener('touchend',onEnd);};
+  },[current,total]);
+
+  return(
+    <>
+      <SlideNav current={current} total={total} goTo={goTo} toggleFullscreen={toggleFullscreen} isFs={isFs}/>
+      <div className="slides-root" style={{top:60,bottom:64}}>
+        <div className="slides-track" style={{transform:`translateX(-${current*100}vw)`,width:`${total*100}vw`}}>
+          {slides.map((slideContent,i)=>(
+            <div key={i} data-idx={i} style={{position:'absolute',left:`${i*100}vw`,top:0,width:'100vw',height:'100%'}}>
+              {slideContent}
+            </div>
+          ))}
+        </div>
+      </div>
+      <SlideArrows current={current} total={total} goTo={goTo}/>
+      <div className="kb-hint">
+        <kbd>←</kbd><kbd>→</kbd> navegar · <kbd>F</kbd> tela cheia · <kbd>1-8</kbd> ir direto
+      </div>
+      <LiveBar {...props} fin={fin}/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
